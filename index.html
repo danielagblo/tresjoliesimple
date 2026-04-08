@@ -306,12 +306,13 @@
         const shapeClass = [desktopClass, mobileClass].filter(Boolean).join(" ");
         const altText = `${item.category} look ${index + 1}`;
         const itemCode = item.file.split("/").pop();
+        const imagePath = encodeURI(item.file);
 
         galleryGrid.insertAdjacentHTML(
           "beforeend",
           `
             <figure class="gallery-card ${shapeClass}" data-file="${item.file}" data-category="${item.category}" data-item-code="${itemCode}">
-              <img src="./${item.file}" alt="${altText}" loading="lazy" />
+              <img src="./${imagePath}" alt="${altText}" loading="lazy" />
               <figcaption>${item.category}</figcaption>
             </figure>
           `
